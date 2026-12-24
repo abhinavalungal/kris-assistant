@@ -26,7 +26,7 @@ K.R.1.S (say it "Kris") is a chat assistant for shipping teams that lives in the
 
 The source code is private, so this page describes how it works. My other work and contact details are on [my profile](https://github.com/abhinavalungal).
 
-**Skills used in this project:** Full-Stack Development · JavaScript · Node.js · REST API Development · AI Agents & LLM Integration · Function Calling / Tool Use · Prompt Engineering · SQL & Database Design (PostgreSQL, indexing) · Authorization (per-user vessel access) · Application Security (bound parameters, read-only database role, rate limiting) · Performance (caching, streamed replies) · Testing & Debugging · Docker · Git / GitHub
+**Skills used in this project:** Full-Stack Development · JavaScript · Node.js · REST API Development · AI Agents & LLM Integration · Function Calling / Tool Use · Prompt Engineering · RAG (app-help retrieval) · SQL & Database Design (PostgreSQL) · MySQL · Query Optimization (indexes, cached lookups) · Authorization (per-user vessel access) · Application Security (bound parameters, read-only database role, rate limiting) · Performance (caching, streamed replies) · Testing & Debugging · Docker · CI/CD · Git / GitHub
 
 ## The problem
 
