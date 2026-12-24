@@ -26,7 +26,15 @@ K.R.1.S (say it "Kris") is a chat assistant for shipping teams that lives in the
 
 The source code is private, so this page describes how it works. My other work and contact details are on [my profile](https://github.com/abhinavalungal).
 
-**Skills used in this project:** Full-Stack Development · JavaScript · Node.js · REST API Development · AI Agents & LLM Integration · Function Calling / Tool Use · Prompt Engineering · RAG (app-help retrieval) · SQL & Database Design (PostgreSQL) · MySQL · Query Optimization (indexes, cached lookups) · Authorization (per-user vessel access) · Application Security (bound parameters, read-only database role, rate limiting) · Performance (caching, streamed replies) · Testing & Debugging · Docker · CI/CD · Git / GitHub
+### Skills used in this project
+
+| Area | Skills and where they show |
+|---|---|
+| **AI** | ![AI Agents](https://img.shields.io/badge/AI_Agents-6f42c1?style=flat-square) ![LLM Integration](https://img.shields.io/badge/LLM_Integration-6f42c1?style=flat-square) ![Function Calling](https://img.shields.io/badge/Function_Calling-6f42c1?style=flat-square) ![Prompt Engineering](https://img.shields.io/badge/Prompt_Engineering-6f42c1?style=flat-square) ![RAG](https://img.shields.io/badge/RAG-6f42c1?style=flat-square)<br>A model with six tools, and app-help articles retrieved into its prompt |
+| **Backend** | ![Full-Stack Development](https://img.shields.io/badge/Full--Stack_Development-1f6feb?style=flat-square) ![JavaScript](https://img.shields.io/badge/JavaScript-1f6feb?style=flat-square) ![Node.js](https://img.shields.io/badge/Node.js-1f6feb?style=flat-square) ![REST API Development](https://img.shields.io/badge/REST_API_Development-1f6feb?style=flat-square)<br>Chat, health and sync endpoints with streamed replies |
+| **Data** | ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-0f766e?style=flat-square) ![MySQL](https://img.shields.io/badge/MySQL-0f766e?style=flat-square) ![SQL & Database Design](https://img.shields.io/badge/SQL_%26_Database_Design-0f766e?style=flat-square) ![Query Optimization](https://img.shields.io/badge/Query_Optimization-0f766e?style=flat-square)<br>30 tables, 19 views, lookup indexes and cached lookups |
+| **Security** | ![Authorization](https://img.shields.io/badge/Authorization-b45309?style=flat-square) ![Application Security](https://img.shields.io/badge/Application_Security-b45309?style=flat-square)<br>Per-user vessel access, bound parameters, read-only database role and rate limiting |
+| **Delivery** | ![Testing & Debugging](https://img.shields.io/badge/Testing_%26_Debugging-475569?style=flat-square) ![Performance](https://img.shields.io/badge/Performance-475569?style=flat-square) ![Docker](https://img.shields.io/badge/Docker-475569?style=flat-square) ![CI/CD](https://img.shields.io/badge/CI%2FCD-475569?style=flat-square) ![Git / GitHub](https://img.shields.io/badge/Git_%2F_GitHub-475569?style=flat-square)<br>Automated tests on an in-memory Postgres and a container build |
 
 ## The problem
 
