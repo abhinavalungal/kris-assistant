@@ -28,7 +28,7 @@ The source code is private, so this page describes how it works. My other work a
 
 ### Skills used in this project
 
-| Area | Skills and where they show |
+| Area | Skills and highlights |
 |---|---|
 | **AI** | ![AI Agents](https://img.shields.io/badge/AI_Agents-6f42c1?style=flat-square) ![LLM Integration](https://img.shields.io/badge/LLM_Integration-6f42c1?style=flat-square) ![Function Calling](https://img.shields.io/badge/Function_Calling-6f42c1?style=flat-square) ![Prompt Engineering](https://img.shields.io/badge/Prompt_Engineering-6f42c1?style=flat-square) ![RAG](https://img.shields.io/badge/RAG-6f42c1?style=flat-square)<br>A model with six tools, and app-help articles retrieved into its prompt |
 | **Backend** | ![Full-Stack Development](https://img.shields.io/badge/Full--Stack_Development-1f6feb?style=flat-square) ![JavaScript](https://img.shields.io/badge/JavaScript-1f6feb?style=flat-square) ![Node.js](https://img.shields.io/badge/Node.js-1f6feb?style=flat-square) ![REST API Development](https://img.shields.io/badge/REST_API_Development-1f6feb?style=flat-square)<br>Chat, health and sync endpoints with streamed replies |
