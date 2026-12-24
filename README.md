@@ -88,14 +88,11 @@ flowchart LR
 ```mermaid
 flowchart LR
     Q["Question"] --> R{"Router"}
-    R -->|app help| I["Instant reply"]
     R -->|data| P["Parser and<br/>SQL builder"]
-    R -->|open| A["Language<br/>model"]
+    R -->|open| A["Language model<br/>with figure guard"]
+    R -->|app help| I["Instant reply"]
     P --> DB[("PostgreSQL<br/>read-only,<br/>user's vessels only")]
     A -->|fixed tools| DB
-    I --> O["Reply in<br/>the widget"]
-    P --> O
-    A --> F["Figure<br/>guard"] --> O
 ```
 
 | Path | What happens |
