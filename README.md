@@ -12,7 +12,17 @@ K.R.1.S (say it "Kris") is a chat assistant for shipping teams that lives in the
 
 ## My role
 
-I built this end to end as a freelance project for a client: a PostgreSQL model of 30 tables and 19 views, a sync from two APIs, the answer engine, the server and the chat widget.
+**I designed, built and delivered this as a freelance project for a client, from the database to the chat window.**
+
+| Area | What I built |
+|---|---|
+| **Data pipeline** | A sync from two APIs with field mapping, repeat-safe upserts, raw records kept and run logs |
+| **Data modelling** | A PostgreSQL model of 30 tables and 19 SQL views covering voyages, CII, FuelEU and emissions trading |
+| **Query engine** | A hand-written parser and SQL builder that turns plain questions into parameterised queries |
+| **AI layer** | A language model limited to six fixed tools, with a guard against invented vessel figures |
+| **Backend** | A Node.js API with streamed replies and rate limiting, on a single runtime dependency |
+| **Frontend** | An embeddable widget in plain JavaScript: nine visual types, dark mode, chat history and memory by consent |
+| **Security and testing** | Per-user vessel access, a read-only database role, row-level security and tests on an in-memory Postgres |
 
 The source code is private, so this page describes how it works. My other work and contact details are on [my profile](https://github.com/abhinavalungal).
 
