@@ -71,7 +71,7 @@ flowchart LR
     B --> VW
 ```
 
-- **Safe to re-run:** every write is an upsert on a natural key, so a repeated run updates rows instead of duplicating them.
+- **Safe to re-run:** every synced record is written as an upsert on a natural key, so a repeated run updates rows instead of duplicating them.
 
 | Synced table | One row per |
 |---|---|
@@ -91,7 +91,7 @@ flowchart LR
     R -->|app help| I["Instant reply"]
     R -->|data| P["Parser and<br/>SQL builder"]
     R -->|open| A["Language<br/>model"]
-    P -->|user's vessels only| DB[("PostgreSQL<br/>read-only role")]
+    P --> DB[("PostgreSQL<br/>read-only,<br/>user's vessels only")]
     A -->|fixed tools| DB
     I --> O["Reply in<br/>the widget"]
     P --> O
