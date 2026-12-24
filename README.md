@@ -2,15 +2,19 @@
 
 **Ask your fleet a question. Get the answer from your own records.**
 
-K.R.1.S (say it "Kris") is a chat assistant for shipping teams that lives in the corner of their app. It answers questions about fuel, emissions, FuelEU, CII, carbon allowances and vessel positions, in words and in charts.
+K.R.1.S (say it "Kris") is a chat assistant for shipping teams that lives in the corner of their app. It answers questions about fuel use, vessel positions and the carbon rules ships must meet (the CII efficiency rating, FuelEU Maritime limits and emissions-trading allowances), in words and in charts.
 
-The source code is private. This repository describes the application.
+**Built with:** JavaScript · Node.js · PostgreSQL (Supabase) · SQL views · a language model API · inline SVG
 
 ![K.R.1.S: the welcome screen, a one-year dashboard and the fleet map](screens/kris-1-hero.png)
 
+*Screens use two made-up test vessels and sample replies.*
+
 ## My role
 
-I built this as a freelance project for a client: the database, the data sync, the answer engine, the server and the chat widget.
+I built this end to end as a freelance project for a client: a PostgreSQL model of 30 tables and 19 views, a sync from two APIs, the answer engine, the server and the chat widget.
+
+The source code is private, so this page describes how it works. My other work and contact details are on [my profile](https://github.com/abhinavalungal).
 
 ## The problem
 
@@ -40,25 +44,59 @@ It asks which vessel or which measurement you mean, refuses sums that are meanin
 
 ![A clarifying question, a refusal in dark mode and a memory request](screens/kris-4-trust.png)
 
-Screens use two made-up test vessels and sample replies.
-
 ## How it works
+
+### Data pipeline
 
 ```mermaid
 flowchart LR
-    A["Voyage and off-hire API"] --> S["Sync: map and upsert"]
-    B["Vessel report API"] --> S
-    S --> DB[("PostgreSQL")]
-    W["Chat widget"] --> R{"Router"}
-    R -->|small talk, app help| F["Instant reply"]
-    R -->|complete data question| P["Parser and SQL builder"]
-    R -->|everything else| M["Language model with tools"]
-    P <--> DB
-    M <-->|tool calls| DB
-    M --> G["Figure guard"]
+    subgraph SRC["Sources"]
+        V["Voyage API<br/>legs, off-hire"]
+        G["Report API<br/>vessel reports"]
+    end
+    subgraph ING["Scheduled sync"]
+        M["Map<br/>fields"] --> U["Upsert on<br/>natural keys"]
+    end
+    subgraph PG["PostgreSQL"]
+        T[("Synced<br/>tables")]
+        B[("Voyage and<br/>compliance tables")]
+        L[("Sync log")]
+        VW["SQL views<br/>CII, FuelEU, ETS"]
+    end
+    V --> M
+    G --> M
+    U --> T
+    U --> L
+    T --> VW
+    B --> VW
 ```
 
+- **Safe to re-run:** every write is an upsert on a natural key, so a repeated run updates rows instead of duplicating them.
+
+| Synced table | One row per |
+|---|---|
+| Vessel reports | vessel, report time and form type |
+| Voyage legs | vessel, departure, arrival and leg number |
+| Off-hire events | vessel and start time |
+
+- **Rolling window:** vessel reports are pulled for the last 120 days by default, in 30-day pages. A failed page is logged and the rest carry on.
+- **Upstream changes:** source field names are mapped to columns, and a missing required column raises a warning.
+- **Traceable:** the raw record is stored beside the mapped columns, and each completed run logs its counts and warnings.
+
 ### Answering
+
+```mermaid
+flowchart LR
+    Q["Question"] --> R{"Router"}
+    R -->|app help| I["Instant reply"]
+    R -->|data| P["Parser and<br/>SQL builder"]
+    R -->|open| A["Language<br/>model"]
+    P -->|user's vessels only| DB[("PostgreSQL<br/>read-only role")]
+    A -->|fixed tools| DB
+    I --> O["Reply in<br/>the widget"]
+    P --> O
+    A --> F["Figure<br/>guard"] --> O
+```
 
 | Path | What happens |
 |---|---|
@@ -71,12 +109,11 @@ flowchart LR
 - **Facts in tables, figures in views:** balances, ratings and obligations are calculated in the database, so they cannot drift from the reports behind them.
 - **Scope before parsing:** a user's vessels are resolved first. The query builder refuses to run without them, and a vessel outside them looks like it does not exist.
 - **No user text in SQL:** table and column names come from a fixed list and every value is a bound parameter.
-- **Least access:** the server reads through a read-only role, with row-level security on every table.
+- **Least access:** questions are answered through a read-only database role with an 8-second query limit; syncing and logging use a separate writer role. Row-level security is on for every table, with policies for those two roles only.
+- **Observable:** data questions are logged with their outcome (answered, empty, needs clarifying or unsupported), so gaps are visible.
 
 ### Speed and delivery
 
 - **Streaming:** replies arrive a sentence at a time, and each sentence is checked before it is shown.
 - **One script to embed:** the widget needs no framework and is isolated in a Shadow DOM, so the host page's styles cannot break it.
 - **Tested without a database server:** automated tests load the real schema and test data into an in-memory Postgres.
-
-**Built with:** JavaScript, Node.js, PostgreSQL (Supabase), a language model API, inline SVG.
