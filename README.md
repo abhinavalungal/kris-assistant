@@ -26,6 +26,8 @@ K.R.1.S (say it "Kris") is a chat assistant for shipping teams that lives in the
 
 The source code is private, so this page describes how it works. My other work and contact details are on [my profile](https://github.com/abhinavalungal).
 
+**Skills used in this project:** Full-Stack Development · JavaScript · Node.js · REST API Development · AI Agents & LLM Integration · Function Calling / Tool Use · Prompt Engineering · SQL & Database Design (PostgreSQL, indexing) · Authorization (per-user vessel access) · Application Security · Performance (caching, streamed replies) · Testing & Debugging · Docker · Git / GitHub
+
 ## The problem
 
 The figures a shipping team needs sit in vessel reports, voyage systems and compliance records. Answering "where do we stand?" means knowing where to look, exporting and adding up. A general chatbot cannot be trusted with it, because it will happily make a number up.
